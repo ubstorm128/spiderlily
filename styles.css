@@ -17,11 +17,14 @@
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
 }
 
 #scene-container {
@@ -31,6 +34,7 @@ html, body {
   height: 100%;
   z-index: 1;
   cursor: grab;
+  touch-action: none;
 }
 
 #scene-container:active {
@@ -65,13 +69,13 @@ html, body {
 
 .hud-top {
   position: absolute;
-  top: 22px;
-  left: 26px;
-  right: 26px;
+  top: max(18px, env(safe-area-inset-top));
+  left: max(22px, env(safe-area-inset-left));
+  right: max(22px, env(safe-area-inset-right));
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
+  gap: 12px;
 }
 
 .brand-chip {
@@ -114,8 +118,11 @@ html, body {
   background: var(--glass);
   border: 1px solid var(--border);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 7px 12px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hud-bottom {
@@ -123,13 +130,17 @@ html, body {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 48px 26px 22px;
+  padding: 48px max(22px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
   background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
+}
+
+.caption:empty {
+  display: none;
 }
 
 .caption {
@@ -399,15 +410,106 @@ html, body {
 }
 
 @media (max-width: 640px) {
-  .hud-top, .hud-bottom {
-    left: 14px;
-    right: 14px;
+  .hud-top {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    align-items: center;
   }
+
+  .brand-title {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .live-phrase {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .stats-pill {
+    font-size: 10px;
+    padding: 5px 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .hud-bottom {
+    left: 0;
+    right: 0;
+    padding: 36px max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
   .caption-main {
-    font-size: 15px;
+    font-size: 14px;
   }
+
   .controls {
     width: 100%;
+    justify-content: space-between;
+    gap: 3px;
+    padding: 4px;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ctrl-btn {
+    flex: 1 0 auto;
+    font-size: 11.5px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .ctrl-divider {
+    flex-shrink: 0;
+  }
+
+  .restore-hud-btn {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    right: max(14px, env(safe-area-inset-right));
+    padding: 8px 13px;
+  }
+
+  .code-drawer {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: min(52dvh, 410px);
+    border-radius: 12px;
+  }
+
+  .code-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .code-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .code-tab {
+    flex-shrink: 0;
+    font-size: 11px;
+    padding: 0 10px;
+  }
+
+  .code-body {
+    font-size: 10.5px;
+    padding: 10px 10px;
+  }
+
+  .code-line {
+    gap: 10px;
+  }
+
+  .code-line .ln {
+    min-width: 22px;
   }
 }

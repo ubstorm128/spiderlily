@@ -9,8 +9,8 @@ An interactive 3D WebGL / Three.js red spider lily (*Lycoris radiata*) meadow wo
   - A central hero bloom sculpted from 26 interlocking 3D oval, elliptical, and circular ribbon loops, subtle golden-amber core pollen flecks, a slender mossy-emerald stem, and 48 multi-tier sweeping stamens with glowing anther tips.
   - 14 surrounding foreground and midground blooms wrapping around the hero with receding depth.
 - **Dual-Pass GLSL Rendering** ([main.js](main.js), [wordShaders.js](wordShaders.js)) — Renders stems in a `NormalBlending` pass (preventing red/green additive yellow blowout) beneath an `AdditiveBlending` pass for glowing crimson petals, filament curves, and pinpoint anther tips.
-- **Interactive Controls & Code Drawer** ([index.html](index.html), [styles.css](styles.css)) — Orbit/zoom freely into the petals to read each script, switch between `Hero`, `Macro`, and `Field` camera presets, toggle auto-orbit, toggle background audio (`M`), hide the HUD (`H`), or inspect `languageData.json`, `petalCoordinates.js`, and `wordShaders.js` inside the built-in `</> Code` drawer.
-- **Background Audio** ([fool.mp3](fool.mp3)) — Looping ambient soundtrack with smooth fade-in and automatic playback unlock on first interaction.
+- **Interactive Controls & Code Drawer** ([index.html](index.html), [styles.css](styles.css)) — Orbit/zoom freely into the petals to read each script, switch between `Hero`, `Macro`, and `Field` camera presets, toggle auto-orbit, hide the HUD (`H`), or inspect `languageData.json`, `petalCoordinates.js`, and `wordShaders.js` inside the built-in `</> Code` drawer.
+- **Background Audio** ([fool.mp3](fool.mp3)) — Always-on looping background track.
 
 ## Open this link on your Browser
 **https://ubstorm128.github.io/spiderlily/index.html**
