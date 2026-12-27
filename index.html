@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>22,000× "I Love You" in 117 Languages — Red Spider Lily</title>
+  <link rel="stylesheet" href="./styles.css?v=9" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div id="scene-container"></div>
+  <div class="vignette"></div>
+
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Weaving 117 languages into bloom…</div>
+  </div>
+
+  <div class="hud" id="hud">
+    <div class="hud-top">
+      <div class="brand-chip">
+        <div class="brand-title">LYCORIS <span>RADIATA</span></div>
+        <div class="live-phrase" id="live-phrase">
+          <span class="phrase-text">사랑합니다</span>
+          <span class="lang-label">Korean (formal)</span>
+        </div>
+      </div>
+      <div class="stats-pill" id="stats-pill">22,000 phrases · 117 languages</div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="caption">
+        <div class="caption-main">pov: i wrote “i love you” 22,000 times… in 117 languages</div>
+        <div class="caption-sub">Drag to orbit · Scroll to zoom into the petals &amp; read each script</div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Scene controls">
+        <button class="ctrl-btn is-active" data-preset="hero">Hero</button>
+        <button class="ctrl-btn" data-preset="closeup">Macro</button>
+        <button class="ctrl-btn" data-preset="field">Field</button>
+        <span class="ctrl-divider"></span>
+        <button class="ctrl-btn is-active" id="toggle-orbit">Orbit</button>
+        <button class="ctrl-btn" id="toggle-code">&lt;/&gt; Code</button>
+        <button class="ctrl-btn" id="hide-hud" title="Press H to toggle HUD">Hide UI</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="restore-hud-btn" id="restore-hud">Show UI (H)</button>
+
+  <aside class="code-drawer" id="code-drawer" aria-label="Source code inspector">
+    <div class="code-tabs">
+      <button class="code-tab is-active" data-file="languageData.json">languageData.json</button>
+      <button class="code-tab" data-file="petalCoordinates.js">petalCoordinates.js</button>
+      <button class="code-tab" data-file="wordShaders.js">wordShaders.js</button>
+      <button class="code-close" id="close-code" aria-label="Close code inspector">×</button>
+    </div>
+    <pre class="code-body" id="code-body">Loading source…</pre>
+    <div class="code-footer">
+      <span><span class="status-dot"></span>Live · UTF-8</span>
+      <span id="code-meta">117 entries</span>
+    </div>
+  </aside>
+
+  <script type="module" src="./main.js?v=9"></script>
+</body>
+
+</html>
