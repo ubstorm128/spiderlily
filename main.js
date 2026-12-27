@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { generateSpiderLilyField } from './petalCoordinates.js?v=9';
+import { generateSpiderLilyField } from './petalCoordinates.js?v=11';
 import {
   createPhraseAtlas,
   wordVertexShader,
   wordFragmentShader
-} from './wordShaders.js?v=9';
+} from './wordShaders.js?v=11';
 
 const CAMERA_PRESETS = {
   hero: { pos: new THREE.Vector3(0, 0.35, 8.2), target: new THREE.Vector3(0, 0.28, -0.5) },
@@ -220,7 +220,78 @@ async function init() {
     orbitBtn.classList.toggle('is-active', controls.autoRotate);
   });
 
-  // 9. Hide/Restore HUD
+  // 8B. Background audio (fool.mp3) with smooth fade-in & autoplay-unlock on first gesture
+  const bgAudio = document.getElementById('bg-audio');
+  const audioBtn = document.getElementById('toggle-audio');
+  const TARGET_VOLUME = 0.55;
+  let userMuted = false;
+  let fadeTimer = null;
+
+  const updateAudioUI = (playing) => {
+    audioBtn.classList.toggle('is-active', playing);
+    audioBtn.textContent = playing ? 'Audio' : 'Muted';
+  };
+
+  const fadeAudioTo = (targetVol, onDone) => {
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      const diff = targetVol - bgAudio.volume;
+      if (Math.abs(diff) <= 0.03) {
+        bgAudio.volume = targetVol;
+        clearInterval(fadeTimer);
+        if (onDone) onDone();
+      } else {
+        bgAudio.volume = Math.max(0, Math.min(1, bgAudio.volume + Math.sign(diff) * 0.04));
+      }
+    }, 35);
+  };
+
+  const startBgAudio = async () => {
+    if (!bgAudio || userMuted) return false;
+    try {
+      bgAudio.volume = 0;
+      await bgAudio.play();
+      fadeAudioTo(TARGET_VOLUME);
+      updateAudioUI(true);
+      return true;
+    } catch {
+      updateAudioUI(false);
+      return false;
+    }
+  };
+
+  const toggleBgAudio = async () => {
+    if (!bgAudio) return;
+    if (bgAudio.paused) {
+      userMuted = false;
+      await startBgAudio();
+    } else {
+      userMuted = true;
+      updateAudioUI(false);
+      fadeAudioTo(0, () => bgAudio.pause());
+    }
+  };
+
+  audioBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleBgAudio();
+  });
+
+  // Attempt immediate autoplay; if blocked by browser policy, unlock on first interaction
+  startBgAudio().then((started) => {
+    if (started) return;
+    const unlock = () => {
+      if (!userMuted && bgAudio.paused) {
+        startBgAudio();
+      }
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('keydown', unlock, { passive: true });
+  });
+
+  // 9. Hide/Restore HUD & keyboard shortcuts (H = HUD, M = Audio)
   const hud = document.getElementById('hud');
   const hideHudBtn = document.getElementById('hide-hud');
   const restoreHudBtn = document.getElementById('restore-hud');
@@ -231,8 +302,11 @@ async function init() {
   hideHudBtn.addEventListener('click', () => setHudHidden(true));
   restoreHudBtn.addEventListener('click', () => setHudHidden(false));
   window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === 'h') {
+    const key = e.key.toLowerCase();
+    if (key === 'h') {
       setHudHidden(!hud.classList.contains('is-hidden'));
+    } else if (key === 'm') {
+      toggleBgAudio();
     }
   });
 

@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>22,000× "I Love You" in 117 Languages — Red Spider Lily</title>
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
   <script type="importmap">
     {
       "imports": {
@@ -49,6 +49,7 @@
         <button class="ctrl-btn" data-preset="field">Field</button>
         <span class="ctrl-divider"></span>
         <button class="ctrl-btn is-active" id="toggle-orbit">Orbit</button>
+        <button class="ctrl-btn" id="toggle-audio" title="Press M to toggle background audio">Audio</button>
         <button class="ctrl-btn" id="toggle-code">&lt;/&gt; Code</button>
         <button class="ctrl-btn" id="hide-hud" title="Press H to toggle HUD">Hide UI</button>
       </div>
@@ -71,7 +72,9 @@
     </div>
   </aside>
 
-  <script type="module" src="./main.js?v=9"></script>
+  <audio id="bg-audio" src="./fool.mp3" loop preload="auto"></audio>
+
+  <script type="module" src="./main.js?v=11"></script>
 </body>
 
 </html>
