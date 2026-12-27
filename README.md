@@ -1,4 +1,4 @@
-# Lycoris Radiata — 22,000× "I Love You" in 117 Languages
+# Lycoris Radiata
 
 An interactive 3D WebGL / Three.js red spider lily (*Lycoris radiata*) meadow woven from **22,000 instanced text particles** displaying *"I love you"* across **117 languages**.
 
@@ -11,7 +11,10 @@ An interactive 3D WebGL / Three.js red spider lily (*Lycoris radiata*) meadow wo
 - **Dual-Pass GLSL Rendering** ([main.js](main.js), [wordShaders.js](wordShaders.js)) — Renders stems in a `NormalBlending` pass (preventing red/green additive yellow blowout) beneath an `AdditiveBlending` pass for glowing crimson petals, filament curves, and pinpoint anther tips.
 - **Interactive Controls & Code Drawer** ([index.html](index.html), [styles.css](styles.css)) — Orbit/zoom freely into the petals to read each script, switch between `Hero`, `Macro`, and `Field` camera presets, toggle auto-orbit, hide the HUD (`H`), or inspect `languageData.json`, `petalCoordinates.js`, and `wordShaders.js` inside the built-in `</> Code` drawer.
 
-## Running Locally
+## Open this link on your Browser
+**https://ubstorm128.github.io/spiderlily/index.html**
+
+## Run Locally?
 
 Zero build step required — serve the directory with any static HTTP server:
 
